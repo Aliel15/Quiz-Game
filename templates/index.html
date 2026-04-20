@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Guess My Number</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* Top bar */
+.navbar {
+    background: #111;
+    padding: 10px;
+    text-align: center;
+}
+
+.navbar a {
+    color: #ccc;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    color: white;
+}
+
+/* Main container */
+.container {
+    text-align: center;
+    margin-top: 80px;
+}
+
+/* Title */
+h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* Range section */
+.range-box {
+    margin: 20px 0;
+}
+
+.range-box input {
+    width: 60px;
+    padding: 8px;
+    text-align: center;
+    border-radius: 5px;
+    border: none;
+}
+
+/* Message box */
+.message {
+    margin: 20px auto;
+    background: #1e3c72;
+    padding: 10px;
+    border-radius: 10px;
+    width: 350px;
+}
+
+/* Input field */
+input[type="number"] {
+    padding: 10px;
+    width: 200px;
+    border-radius: 8px;
+    border: none;
+    margin-right: 10px;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+/* Instructions */
+.instructions {
+    margin-top: 60px;
+    width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.instructions h2 {
+    text-align: center;
+}
+
+.instructions ul {
+    line-height: 1.8;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <a href="#">Home</a>
+    <a href="#">Algebra</a>
+    <a href="#">Data</a>
+    <a href="#">Games</a>
+</div>
+
+<!-- Main -->
+<div class="container">
+
+    <h1>Guess My Number</h1>
+    <p>Guess a random number</p>
+
+    <!-- Range -->
+    <div class="range-box">
+        <input type="text" value="1" disabled>
+        to
+        <input type="text" value="100" disabled>
+        <button onclick="window.location.href='/'">New Target</button>
+    </div>
+
+    <!-- Message from Flask -->
+    <div class="message" {% if not message %}style="display: none;"{% endif %}>
+        {{ message }}
+    </div>
+
+    <!-- Form -->
+    <form method="POST">
+        <input type="number" name="guess" placeholder="Enter your guess" required>
+        <button type="submit">Guess</button>
+    </form>
+
+</div>
+
+<!-- Instructions -->
+<div class="instructions">
+    <h2>Instructions</h2>
+    <ul>
+        <li>Enter a number between 1 and 100</li>
+        <li>Press "Guess" to submit your answer</li>
+        <li>The system will tell if your guess is too high or too low</li>
+        <li>Keep guessing until you find the correct number</li>
+        <li>Your number of attempts will be shown</li>
+    </ul>
+</div>
+
+</body>
+</html>
